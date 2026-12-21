@@ -39,7 +39,8 @@ img{max-width:100%}
 
 nav{position:sticky;top:0;z-index:5;background:rgba(15,31,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px)}
 nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;white-space:nowrap;padding:12px 0;display:flex;align-items:center;gap:10px}
-nav b img{width:auto;height:34px;display:block}
+nav b{flex:none}
+nav b img{flex:none;width:33px;height:34px;max-width:none;object-fit:contain;display:block}
 nav .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav a{color:var(--ink);text-decoration:none;padding:16px 10px;font-size:14px;font-weight:600;white-space:nowrap;flex:none}
 nav a:hover,nav a:focus-visible{color:var(--gold)}
@@ -135,7 +136,7 @@ details p{color:var(--soft)}
 
 footer{background:var(--bg3);color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-footer img{width:auto;height:52px}
+footer img{flex:none;width:50px;height:52px;max-width:none;object-fit:contain}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold);font-weight:600}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
