@@ -45,6 +45,15 @@ nav .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-lef
 nav a{color:var(--ink);text-decoration:none;padding:16px 8px;font-size:14px;font-weight:600;white-space:nowrap;flex:none}
 nav a:hover,nav a:focus-visible{color:var(--gold)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav details.more{position:relative;flex:none;border:0;padding:0}
+nav .more summary{list-style:none;cursor:pointer;color:var(--ink);padding:16px 8px;font-family:"DM Sans",system-ui,sans-serif;font-size:14px;font-weight:600;white-space:nowrap;min-height:0;display:block}
+nav .more summary::-webkit-details-marker{display:none}
+nav .more summary::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-left:7px}
+nav .more[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+nav .more summary:hover,nav .more summary:focus-visible{color:var(--gold)}
+nav .more .menu{position:absolute;right:0;top:100%;min-width:190px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.4);display:flex;flex-direction:column}
+nav .more .menu a{padding:10px 12px;border-radius:4px}
+nav .more .menu a:hover{background:var(--bg3)}
 @media(max-width:700px){nav b{font-size:18px}nav .scroll{margin-left:0}}
 
 .hero{position:relative;min-height:clamp(560px,88vh,880px);display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden}
@@ -147,19 +156,24 @@ footer img{flex:none;width:50px;height:52px;max-width:none;object-fit:contain}
 <nav aria-label="Sections">
   <b><a href="index.html" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px"><span>Four Season Cup – 2027</span></a></b>
   <div class="scroll">
-    <a href="index.html#deadlines">Deadlines</a>
     <a href="index.html#itinerary">Itinerary</a>
-    <a href="index.html#courses">Courses</a>
     <a href="index.html#format">Format</a>
-    <a href="index.html#lodging">Lodging</a>
     <a href="index.html#costs">Costs</a>
-    <a href="index.html#packing">Packing</a>
-    <a href="index.html#faq">FAQ</a>
-    <a href="index.html#champions">Champions</a>
-    <a href="index.html#traditions">Traditions</a>
-    <a href="field.html" aria-current="page" style="color:var(--gold)">The Field</a>
     <a href="tee-sheet.html">Tee Sheet</a>
+    <a href="field.html" aria-current="page" style="color:var(--gold)">The Field</a>
   </div>
+  <details class="more">
+    <summary>More</summary>
+    <div class="menu">
+      <a href="index.html#deadlines">Deadlines</a>
+      <a href="index.html#courses">Courses</a>
+      <a href="index.html#lodging">Lodging</a>
+      <a href="index.html#packing">Packing</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#champions">Champions</a>
+      <a href="index.html#traditions">Traditions</a>
+    </div>
+  </details>
 </nav>
 
 <section class="band" id="field" style="min-height:62vh">
@@ -181,5 +195,6 @@ footer img{flex:none;width:50px;height:52px;max-width:none;object-fit:contain}
     <div style="display:flex;gap:12px;align-items:center"><img src="mark.webp" alt=""><span>Issued by the Four Season Cup Committee. Questions go to the Committee by email or text.</span></div>
   </div>
 </footer>
+<script>{const m=document.querySelector('nav .more');if(m){m.addEventListener('click',e=>{if(e.target.closest('.menu a'))m.open=false});document.addEventListener('click',e=>{if(!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}}</script>
 </body>
 </html>
